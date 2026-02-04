@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMD313 Archives Management - Complete Course Notes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --text-color: #34495e;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--secondary-color);
+            font-size: 1.1em;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .exam-papers {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .exam-papers h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        .exam-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .exam-link {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .exam-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .exam-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+
+        .exam-info h4 {
+            color: white;
+            margin: 0 0 5px 0;
+            font-size: 1.1em;
+        }
+
+        .exam-info p {
+            color: rgba(255,255,255,0.9);
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--light-bg);
+            border-radius: 25px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .topic {
+            margin-bottom: 50px;
+            scroll-margin-top: 100px;
+        }
+
+        .topic h2 {
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .topic h3 {
+            color: var(--secondary-color);
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        .topic h4 {
+            color: var(--text-color);
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+
+        .definition-box {
+            background: #e8f4f8;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .info-card {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .info-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .key-points {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .key-points h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .quick-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .fact-card {
+            background: white;
+            border: 2px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .fact-card h4 {
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--secondary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        footer {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .professional-org {
+            background: #f8f9fa;
+            border: 2px solid var(--secondary-color);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .professional-org h4 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .topic h2 {
+                font-size: 1.5em;
+            }
+
+            .exam-links {
+                grid-template-columns: 1fr;
+            }
+
+            .exam-link {
+                padding: 15px;
+            }
+
+            .exam-icon {
+                font-size: 2em;
+            }
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 IMD313: Archives Management</h1>
+            <p>Complete Course Notes & Study Guide</p>
+        </header>
+
+        <div class="exam-papers">
+            <h3>📝 Past Year Exam Papers</h3>
+            <div class="exam-links">
+                <a href="IMD313_FEB_2025_Exam_with_Answers.html" class="exam-link" target="_blank">
+                    <span class="exam-icon">✅</span>
+                    <div class="exam-info">
+                        <h4>February 2025 Exam</h4>
+                        <p>Questions with detailed answers</p>
+                    </div>
+                </a>
+                <a href="IMD313_JULY_2023_Exam_with_Answers.html" class="exam-link" target="_blank">
+                    <span class="exam-icon">✅</span>
+                    <div class="exam-info">
+                        <h4>July 2023 Exam</h4>
+                        <p>Questions with detailed answers</p>
+                    </div>
+                </a>
+                <a href="IMD313_JULY_2025_Exam_with_Answers.html" class="exam-link" target="_blank">
+                    <span class="exam-icon">✅</span>
+                    <div class="exam-info">
+                        <h4>July 2025</h4>
+                        <p>Questions with detailed answers</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Search topics, keywords, or concepts...">
+        </div>
+
+        <div class="content">
+            <!-- Topic 1 -->
+            <section class="topic" id="topic1">
+                <h2>📖 Topic 1: Introduction to Archives Management</h2>
+                
+                <h3>1.0 Definition of Archives</h3>
+                <div class="definition-box">
+                    <strong>Archives</strong> are records, usually but not necessarily non-current records, of continuing value selected for permanent preservation.
+                </div>
+
+                <h4>Definitions from Leading Archivists:</h4>
+                
+                <div class="info-card">
+                    <h4>🇳🇱 Dutch Archivists (Muller, Feith, Fruin)</h4>
+                    <p>The whole of the written documents, drawings and printed matter, officially received or produced by an administrative body or one of its officials, in so far as these documents were intended to remain in the custody of that body or of that official.</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>🇮🇹 Italian Archivist (Eugenio Casanova)</h4>
+                    <p>The orderly accumulation of documents which were created in the course of its activity by an institution or an individual and which are preserved for the accomplishment of its political, legal or cultural purposes.</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>🇩🇪 German Archivist (Adolf Brenneke)</h4>
+                    <p>The whole of the papers and documents growing out of legal or business activities of a physical or legal body which are intended for permanent preservation at particular place as the sources and the evidence of the past.</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>🇬🇧 British Archivist (Sir Hilary Jenkinson)</h4>
+                    <p>Documents drawn up or used in the course of an administrative or executive transaction, whether public or private, of which they themselves formed a part, and subsequently preserved in their own custody for their own information by the person or persons responsible for that transaction and their legitimate successors.</p>
+                </div>
+
+                <h3>2.0 Characteristics and Types of Archives</h3>
+                <div class="key-points">
+                    <h4>Key Characteristics:</h4>
+                    <ul>
+                        <li>Archives are <strong>unique and original</strong> documents</li>
+                        <li>Created or received in the course of <strong>business activities</strong></li>
+                        <li>Have <strong>continuing value</strong> for administrative, legal, fiscal, or historical purposes</li>
+                        <li>Preserved because of their <strong>enduring value</strong></li>
+                    </ul>
+                </div>
+
+                <h3>3.0 Primary Source Materials</h3>
+                <div class="definition-box">
+                    <p><strong>Primary sources</strong> are original materials that provide direct evidence or first-hand testimony concerning a topic. They are created at the time of the event or shortly thereafter by individuals who were directly involved.</p>
+                </div>
+
+                <h3>4.0 The Need for Primary Sources</h3>
+                <ul>
+                    <li>✅ Provide <strong>authentic evidence</strong> of historical events</li>
+                    <li>✅ Support <strong>legal rights and entitlements</strong></li>
+                    <li>✅ Enable <strong>original research and scholarship</strong></li>
+                    <li>✅ Preserve <strong>cultural heritage and memory</strong></li>
+                </ul>
+
+                <h3>5.0 Disadvantages of Primary Sources</h3>
+                <ul>
+                    <li>❌ May be difficult to <strong>access or locate</strong></li>
+                    <li>❌ Can be <strong>fragile</strong> and require careful handling</li>
+                    <li>❌ May contain <strong>biased or incomplete</strong> information</li>
+                    <li>❌ Require <strong>specialized knowledge</strong> to interpret correctly</li>
+                </ul>
+
+                <h3>6.0 Values of Archives and Manuscripts</h3>
+                <div class="quick-facts">
+                    <div class="fact-card">
+                        <h4>📋 Administrative Value</h4>
+                        <p>Support ongoing business operations</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>⚖️ Legal Value</h4>
+                        <p>Provide evidence of rights, obligations, and transactions</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>💰 Fiscal Value</h4>
+                        <p>Document financial transactions and accountability</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>🏛️ Historical Value</h4>
+                        <p>Preserve evidence of past events and activities</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>🔬 Research Value</h4>
+                        <p>Enable scholarly investigation and analysis</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Topic 2 -->
+            <section class="topic" id="topic2">
+                <h2>🕰️ Topic 2: Development of Archives Administration</h2>
+                
+                <h3>Historical Development</h3>
+                <p>Archives administration has evolved over centuries from simple record storage to sophisticated information management systems. The development reflects changing societal needs, technological advances, and professional standards.</p>
+
+                <h3>Key Milestones in Archives Administration</h3>
+                <div class="grid-2col">
+                    <div class="info-card">
+                        <h4>🏛️ National Archives Institutions</h4>
+                        <p>Establishment of dedicated national archives to preserve governmental and historical records</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📚 Archival Principles</h4>
+                        <p>Development of foundational theories like provenance and original order</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>👥 Professionalization</h4>
+                        <p>Emergence of archives management as a recognized profession with standards</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>💻 Technology Integration</h4>
+                        <p>Incorporation of digital tools and systems in archives administration</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Did you know?</strong> The concept of archives dates back to ancient civilizations, with some of the earliest known archives found in Mesopotamia around 3000 BCE!
+                </div>
+            </section>
+
+            <!-- Topic 3 -->
+            <section class="topic" id="topic3">
+                <h2>⚙️ Topic 3: Management of Archive Administration</h2>
+                
+                <h3>3.1 Acquisition</h3>
+                <div class="definition-box">
+                    <strong>Acquisition</strong> is the process by which archives obtains legal and physical custody of records and other materials that have been selected for permanent preservation.
+                </div>
+
+                <h4>Methods of Acquisition:</h4>
+                <div class="grid-2col">
+                    <div class="info-card">
+                        <h4>🔄 Transfer</h4>
+                        <p>From parent organization or government agencies</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>🎁 Donation</h4>
+                        <p>From individuals or organizations</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>💵 Purchase</h4>
+                        <p>Buying materials of archival value</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📦 Deposit</h4>
+                        <p>Temporary custody while ownership remains with depositor</p>
+                    </div>
+                </div>
+
+                <h3>3.2 Appraisal</h3>
+                <div class="definition-box">
+                    <strong>Appraisal</strong> is the process of evaluating records to determine which have permanent value and should be preserved, and which may be destroyed.
+                </div>
+
+                <h4>Appraisal Criteria:</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>Evidential Value:</strong> Evidence of organization's functions and activities</li>
+                        <li><strong>Informational Value:</strong> Information content about persons, places, things, or issues</li>
+                        <li><strong>Intrinsic Value:</strong> Physical qualities that make the record worthy of preservation</li>
+                        <li><strong>Administrative Value:</strong> Usefulness for ongoing operations</li>
+                        <li><strong>Legal Value:</strong> Evidence of legal rights and obligations</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Topic 4 -->
+            <section class="topic" id="topic4">
+                <h2>🔍 Topic 4: Reference Services</h2>
+                
+                <h3>Purpose of Reference Services</h3>
+                <p>Reference services facilitate access to archival materials and assist researchers in using the archives effectively. The archivist serves as a mediator between users and the collections.</p>
+
+                <h3>Key Components of Reference Services</h3>
+                
+                <div class="info-card">
+                    <h4>👤 User Registration</h4>
+                    <p>Establishing researcher accounts and access privileges</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>💬 Reference Interview</h4>
+                    <p>Understanding user needs and directing them to appropriate resources</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>📥 Retrieval Services</h4>
+                    <p>Locating and providing access to requested materials</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>🤝 Research Assistance</h4>
+                    <p>Helping users navigate finding aids and collections</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>📄 Reproduction Services</h4>
+                    <p>Providing copies of archival materials</p>
+                </div>
+
+                <h3>Access Policies</h3>
+                <div class="key-points">
+                    <h4>Important Considerations:</h4>
+                    <ul>
+                        <li>Define who can use the archives and under what conditions</li>
+                        <li>Balance openness with protection of sensitive information</li>
+                        <li>Consider privacy, confidentiality, and legal restrictions</li>
+                        <li>Establish rules for handling and copying materials</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Topic 5 -->
+            <section class="topic" id="topic5">
+                <h2>🎯 Topic 5: Physical and Intellectual Control of Archives</h2>
+                
+                <h3>Physical Control</h3>
+                <div class="definition-box">
+                    <strong>Physical control</strong> refers to the actual custody and management of archival materials, including their storage, organization, and preservation.
+                </div>
+
+                <h4>Components of Physical Control:</h4>
+                <ul>
+                    <li>🏢 Proper storage facilities and equipment</li>
+                    <li>🌡️ Environmental controls (temperature, humidity, light)</li>
+                    <li>🔒 Security measures to protect materials</li>
+                    <li>📍 Location tracking systems</li>
+                </ul>
+
+                <h3>Intellectual Control</h3>
+                <div class="definition-box">
+                    <strong>Intellectual control</strong> involves organizing information about archival materials so they can be identified, located, and used effectively.
+                </div>
+
+                <h4>Components of Intellectual Control:</h4>
+                <ul>
+                    <li>📑 Arrangement according to archival principles</li>
+                    <li>📝 Description through finding aids and catalogs</li>
+                    <li>🗂️ Classification and indexing systems</li>
+                    <li>💾 Database management systems</li>
+                </ul>
+
+                <h3>5.1 Accessioning</h3>
+                <div class="definition-box">
+                    <strong>Accessioning</strong> is the formal acceptance and documentation of an acquisition. It establishes basic physical and intellectual control over new materials.
+                </div>
+
+                <h4>Accessioning Process:</h4>
+                <div class="key-points">
+                    <ol>
+                        <li>Assign unique accession number</li>
+                        <li>Create accession record with basic information</li>
+                        <li>Document donor or transfer information</li>
+                        <li>Record physical extent and condition</li>
+                        <li>Note any restrictions on access or use</li>
+                        <li>Assign temporary storage location</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Topic 6 -->
+            <section class="topic" id="topic6">
+                <h2>📊 Topic 6: Arrangement and Description of Archives</h2>
+                
+                <h3>Arrangement</h3>
+                <div class="definition-box">
+                    <strong>Arrangement</strong> is the process of organizing archival materials according to established principles and procedures to facilitate access and preserve context.
+                </div>
+
+                <h4>Fundamental Principles:</h4>
+                <div class="info-card">
+                    <h4>🎯 Respect des Fonds (Provenance)</h4>
+                    <p>Keep records of different origins separate</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>📋 Original Order</h4>
+                    <p>Maintain the order in which records were created and kept</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>📚 Collective Description</h4>
+                    <p>Describe groups of materials rather than individual items</p>
+                </div>
+
+                <h4>Levels of Arrangement:</h4>
+                <div class="key-points">
+                    <ol>
+                        <li><strong>Record Group:</strong> Highest level, usually all records from one organization</li>
+                        <li><strong>Series:</strong> Documents arranged together by filing system or function</li>
+                        <li><strong>File Unit:</strong> Organized group of documents within a series</li>
+                        <li><strong>Item:</strong> Individual document</li>
+                    </ol>
+                </div>
+
+                <h3>Description</h3>
+                <p>Description creates tools and systems to make archival holdings accessible through detailed information about their content, context, and structure.</p>
+
+                <h4>Descriptive Tools:</h4>
+                <div class="grid-2col">
+                    <div class="fact-card">
+                        <h4>📖 Finding Aids</h4>
+                        <p>Detailed guides to archival collections</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>🗂️ Catalogs</h4>
+                        <p>Brief records in searchable databases</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>📋 Inventories</h4>
+                        <p>Lists of holdings with basic information</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>🔤 Indexes</h4>
+                        <p>Alphabetical lists providing access points</p>
+                    </div>
+                </div>
+
+                <h4>Descriptive Standards:</h4>
+                <ul>
+                    <li><strong>ISAD(G)</strong> - International Standard Archival Description (General)</li>
+                    <li><strong>DACS</strong> - Describing Archives: A Content Standard</li>
+                    <li><strong>EAD</strong> - Encoded Archival Description (XML-based)</li>
+                </ul>
+            </section>
+
+            <!-- Topic 7 -->
+            <section class="topic" id="topic7">
+                <h2>🛡️ Topic 7: Preservation Program in Archives</h2>
+                
+                <h3>Purpose of Preservation</h3>
+                <div class="definition-box">
+                    Preservation ensures the long-term usability of archival materials by protecting them from deterioration, damage, and loss while maintaining their authenticity and integrity.
+                </div>
+
+                <h3>Components of Preservation Program</h3>
+
+                <h4>1. Environmental Control</h4>
+                <div class="info-card">
+                    <ul>
+                        <li><strong>Temperature:</strong> Cool and stable (around 65-70°F / 18-21°C)</li>
+                        <li><strong>Relative Humidity:</strong> Moderate and stable (30-50%)</li>
+                        <li><strong>Light Control:</strong> Minimize exposure, especially UV light</li>
+                        <li><strong>Air Quality:</strong> Filter pollutants and control particulates</li>
+                    </ul>
+                </div>
+
+                <h4>2. Storage and Housing</h4>
+                <div class="info-card">
+                    <ul>
+                        <li>Use archival-quality, acid-free materials</li>
+                        <li>Proper folders, boxes, and containers</li>
+                        <li>Appropriate shelving and storage equipment</li>
+                        <li>Protection from physical damage</li>
+                    </ul>
+                </div>
+
+                <h4>3. Disaster Preparedness</h4>
+                <div class="info-card">
+                    <ul>
+                        <li>Risk assessment and mitigation</li>
+                        <li>Disaster response and recovery plans</li>
+                        <li>Staff training and drills</li>
+                        <li>Emergency supplies and equipment</li>
+                    </ul>
+                </div>
+
+                <h4>4. Conservation Treatment</h4>
+                <div class="info-card">
+                    <ul>
+                        <li>Condition assessment and documentation</li>
+                        <li>Stabilization of deteriorating materials</li>
+                        <li>Repair and restoration when appropriate</li>
+                        <li>Documentation of all treatments</li>
+                    </ul>
+                </div>
+
+                <h4>5. Reformatting</h4>
+                <div class="info-card">
+                    <ul>
+                        <li><strong>Microfilming:</strong> Creating preservation microfilm copies</li>
+                        <li><strong>Digitization:</strong> Creating digital surrogates for access and preservation</li>
+                        <li><strong>Photocopying:</strong> Making archival-quality copies when necessary</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Topic 8 -->
+            <section class="topic" id="topic8">
+                <h2>💻 Topic 8: Digital Archives</h2>
+                
+                <h3>Definition and Scope</h3>
+                <div class="definition-box">
+                    <strong>Digital archives</strong> consist of records that are created, stored, and accessed in electronic format. They include born-digital materials and digitized versions of physical archives.
+                </div>
+
+                <h3>Challenges of Digital Preservation</h3>
+                <div class="key-points">
+                    <ul>
+                        <li>⚠️ <strong>Technological Obsolescence:</strong> Hardware and software become outdated</li>
+                        <li>⚠️ <strong>Media Degradation:</strong> Storage media deteriorate over time</li>
+                        <li>⚠️ <strong>Format Migration:</strong> Need to convert files to current formats</li>
+                        <li>⚠️ <strong>Authenticity:</strong> Ensuring digital records remain unaltered</li>
+                        <li>⚠️ <strong>Volume:</strong> Managing massive quantities of data</li>
+                    </ul>
+                </div>
+
+                <h3>Digital Preservation Strategies</h3>
+                <div class="grid-2col">
+                    <div class="info-card">
+                        <h4>🔄 Migration</h4>
+                        <p>Transferring digital materials to new formats or systems</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>🖥️ Emulation</h4>
+                        <p>Recreating original computing environment</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📐 Normalization</h4>
+                        <p>Converting to standard preservation formats</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>🔃 Refreshing</h4>
+                        <p>Copying data to new media</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📋 Redundancy</h4>
+                        <p>Maintaining multiple copies in different locations</p>
+                    </div>
+                </div>
+
+                <h3>Developing Digital Archives</h3>
+                <h4>Key Elements:</h4>
+                <ul>
+                    <li><strong>Infrastructure:</strong> Servers, storage systems, networks, and backup solutions</li>
+                    <li><strong>Software:</strong> Digital asset management systems and preservation tools</li>
+                    <li><strong>Personnel:</strong> Staff with technical and archival expertise</li>
+                    <li><strong>Policies:</strong> Guidelines for acquisition, preservation, and access</li>
+                    <li><strong>Metadata:</strong> Comprehensive descriptive and technical metadata</li>
+                    <li><strong>Security:</strong> Protection against unauthorized access and cyber threats</li>
+                </ul>
+
+                <h3>Standards and Best Practices</h3>
+                <div class="info-card">
+                    <ul>
+                        <li><strong>OAIS</strong> - Open Archival Information System Reference Model</li>
+                        <li><strong>PREMIS</strong> - Preservation Metadata: Implementation Strategies</li>
+                        <li><strong>METS</strong> - Metadata Encoding and Transmission Standard</li>
+                        <li><strong>Trusted Digital Repository</strong> certification</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Topic 9 -->
+            <section class="topic" id="topic9">
+                <h2>👨‍💼 Topic 9: Profession in Archives</h2>
+                
+                <h3>1.0 Who is an Archivist?</h3>
+                <div class="definition-box">
+                    An <strong>archivist</strong> is an individual responsible for appraising, acquiring, arranging, describing, preserving, and providing access to records of enduring value, according to the principles of provenance, original order, and collective control to protect the materials' authenticity and context.
+                </div>
+
+                <h4>Professional Characteristics:</h4>
+                <ul>
+                    <li>Work with paper documents, photographs, maps, films, and computer records</li>
+                    <li>Possess broad, deep knowledge about records in all phases of the records life cycle</li>
+                    <li>Have extensive research and analysis skills</li>
+                    <li>Serve as mediators between records and the public</li>
+                </ul>
+
+                <h3>2.0 Roles and Responsibilities of Archivists</h3>
+                <div class="key-points">
+                    <ul>
+                        <li>📦 Manage voluminous records of recent and past times</li>
+                        <li>🏛️ Care for public and personal archives</li>
+                        <li>📁 Handle records in various formats and media</li>
+                        <li>✅ Appraise and acquire new collections</li>
+                        <li>📊 Arrange and describe records according to professional standards</li>
+                        <li>🔍 Provide reference services to researchers</li>
+                        <li>🛡️ Preserve materials for future generations</li>
+                    </ul>
+                </div>
+
+                <h3>3.0 Codes of Ethics</h3>
+                <h4>Key Principles:</h4>
+
+                <div class="info-card">
+                    <h4>1. Professional Responsibilities</h4>
+                    <p>Responsible for arranging, describing, preserving, and providing access to records with long-term and historical value</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>2. Perform Tasks Without Discrimination</h4>
+                    <p>Provide equal treatment to all users, avoid bias, understand user needs, and maintain professional collegiality</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>3. Encourage and Promote Use of Archival Materials</h4>
+                    <p>Through exhibitions, competitions, promotional events, and media coverage</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>4. Duties Carried Out to Highest Standards</h4>
+                    <p>Maintain professional standards in all archival functions</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>5. Contribute to Advancement of Knowledge</h4>
+                    <p>Share expertise and collaborate with other institutions</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>6. Facilitate Information Retrieval and Exchange</h4>
+                    <p>Enable integration of descriptions into unified information systems</p>
+                </div>
+
+                <h4>Strategies for Making Archives Available:</h4>
+                <ul>
+                    <li>📚 <strong>Reference:</strong> Help users locate information</li>
+                    <li>🔓 <strong>Access:</strong> Balance openness with privacy and confidentiality concerns</li>
+                    <li>⚖️ <strong>Ethics:</strong> Treat donors and users equitably and honestly</li>
+                    <li>📢 <strong>Sharing Information:</strong> Actively publicize holdings</li>
+                    <li>🎨 <strong>Exhibits and Outreach:</strong> Share archival treasures widely through public programs</li>
+                </ul>
+
+                <h3>4.0 Future Career in Archives</h3>
+                
+                <h4>Qualifications:</h4>
+                <div class="highlight-box">
+                    Normally a degree and post-graduate qualification are required for professional posts.
+                </div>
+
+                <h4>Required Skills:</h4>
+                <div class="grid-2col">
+                    <div class="fact-card">
+                        <h4>👥 Good with People</h4>
+                        <p>Ability to relate to and encourage diverse users</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>🔮 Forward Thinking</h4>
+                        <p>Anticipate changes and prepare for challenges</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>🧩 Logical</h4>
+                        <p>Identify and sort archives for effective interpretation</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>🔬 Research Skills</h4>
+                        <p>Conduct research to interpret archives</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>📈 Professional Development</h4>
+                        <p>Continue learning and acquire management skills</p>
+                    </div>
+                    <div class="fact-card">
+                        <h4>💻 Technology Proficiency</h4>
+                        <p>Use and adapt to rapidly evolving ICT</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>💡 Career Insight:</strong> "Archivists can gain immense job satisfaction from the variety of tasks they are involved in; handling items hundreds of years old and widening access to heritage."
+                </div>
+            </section>
+
+            <!-- Topic 10 -->
+            <section class="topic" id="topic10">
+                <h2>🌍 Topic 10: Archive Professional Associations and Bodies</h2>
+                
+                <div class="professional-org">
+                    <h3>1.0 ICA – International Council on Archives</h3>
+                    <p><strong>Founded:</strong> June 9, 1948</p>
+                    <p>The International Council on Archives is dedicated to the effective management of records and the preservation, care, and use of the world's archival heritage through its representation of records and archive professionals across the globe.</p>
+                    
+                    <h4>ICA's Mission:</h4>
+                    <ul>
+                        <li>🏛️ Promotes the central role of record-keeping and archives in protecting individual and state rights</li>
+                        <li>🗳️ Supports democracy and good governance</li>
+                        <li>📢 Advocates the importance of archives to policy makers</li>
+                        <li>📊 Promotes management and use of records and archives</li>
+                        <li>🌐 Preserves the archival heritage of humanity around the world</li>
+                    </ul>
+                </div>
+
+                <div class="professional-org">
+                    <h3>2.0 SARBICA – Southeast Asia Regional Branch of ICA</h3>
+                    <p><strong>Founded:</strong> July 9, 1968 in Kuala Lumpur, Malaysia</p>
+                    <p>SARBICA is the first Regional Branch of the International Council on Archives.</p>
+                    
+                    <h4>Member Countries:</h4>
+                    <div class="key-points">
+                        <p>Brunei Darussalam, Cambodia, Indonesia, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam, and Laos</p>
+                    </div>
+
+                    <h4>2.1 Objectives of SARBICA:</h4>
+                    <ul>
+                        <li>🤝 Establish, maintain, and strengthen relations between archivists in the region and between institutions, professional bodies, and organizations concerned with archives</li>
+                        <li>🛡️ Promote measures for preservation, protection, and defense of the archival heritage of the region against all manner of hazards</li>
+                        <li>📖 Facilitate use of regional archives by making them more widely known and encouraging greater ease of access</li>
+                        <li>🎯 Promote, organize, and coordinate activities in the field of archives in the region</li>
+                        <li>🌏 Cooperate with other organizations concerned with the documentation of human experience</li>
+                        <li>✅ Carry out the aims and objectives of the International Council on Archives (ICA)</li>
+                    </ul>
+                </div>
+
+                <div class="professional-org">
+                    <h3>3.0 FIAF – International Federation of Film Archives</h3>
+                    <p><strong>Founded:</strong> June 17, 1938 in Paris</p>
+                    
+                    <h4>Founder Members:</h4>
+                    <ul>
+                        <li>🇫🇷 Cinémathèque française</li>
+                        <li>🇩🇪 Germany's Reichsfilmarchiv</li>
+                        <li>🇬🇧 British Film Institute</li>
+                        <li>🇺🇸 Museum of Modern Art Film Library</li>
+                    </ul>
+
+                    <h4>FIAF's Mission:</h4>
+                    <p>FIAF is dedicated to the preservation of and access to the world's film heritage. The organization emerged from relationships between early film preservation institutions and continues to advocate for the importance of preserving moving image materials as cultural heritage.</p>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="topic" id="summary">
+                <h2>📝 Course Summary</h2>
+                
+                <div class="highlight-box">
+                    <p>Archives management is a vital profession that ensures the preservation of human memory and supports accountability, transparency, and access to information. From understanding the fundamental definitions and principles to implementing digital preservation strategies and adhering to professional ethics, archivists play a crucial role in protecting our documentary heritage.</p>
+                </div>
+
+                <p>The field continues to evolve with technological advances, requiring archivists to develop new skills while maintaining core professional values. Through international cooperation and professional organizations like ICA, SARBICA, and FIAF, the archival community works together to advance standards, share knowledge, and ensure that archives remain accessible and preserved for future generations.</p>
+
+                <div class="key-points">
+                    <h4>Key Takeaways:</h4>
+                    <ul>
+                        <li>✅ Archives preserve unique, authentic records of enduring value</li>
+                        <li>✅ Professional archival work balances preservation with access</li>
+                        <li>✅ Digital technologies present both challenges and opportunities</li>
+                        <li>✅ Ethics and professional standards guide archival practice</li>
+                        <li>✅ International cooperation strengthens the archival profession</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+        <footer>
+            <p><strong>IMD313: Archives Management</strong></p>
+            <p>Complete Course Notes | Study Guide & Reference Material</p>
+            <p style="margin-top: 10px; color: #7f8c8d;">📚 Good luck with your studies!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const content = document.querySelector('.content');
+        
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const sections = document.querySelectorAll('.topic');
+            
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Highlight search terms
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value;
+            if (searchTerm.length > 2) {
+                // Simple highlight - could be enhanced
+                console.log('Searching for:', searchTerm);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMD313 Archives Management | UiTM Resources</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text-light: #f1f1f1;
+            --text-dim: #b8b8b8;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--primary);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(233, 69, 96, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(15, 52, 96, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(22, 33, 62, 0.1) 0%, transparent 50%);
+            animation: drift 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text-light) 0%, var(--text-dim) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-dim);
+        }
+
+        .meta-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        main {
+            padding: 40px 0 100px;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--highlight);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--highlight), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--highlight);
+        }
+
+        .card-badge {
+            background: rgba(233, 69, 96, 0.15);
+            color: var(--highlight);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .card-description {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--highlight);
+            text-decoration: none;
+            font-weight: 500;
+            transition: gap 0.3s ease;
+        }
+
+        .card-link:hover {
+            gap: 12px;
+        }
+
+        .card-link::after {
+            content: '→';
+            font-size: 1.2rem;
+        }
+
+        /* Course Materials Card (larger) */
+        .card-featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .card-featured .card-icon {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+        }
+
+        /* Info Section */
+        .info-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            margin-top: 40px;
+        }
+
+        .info-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--text-dim);
+        }
+
+        .info-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--highlight);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--highlight);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-featured {
+                grid-column: 1;
+            }
+
+            .header-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">UiTM Resources</div>
+            <h1>IMD313<br>Archives Management</h1>
+            <p class="subtitle">Complete course materials, past exam papers, and comprehensive study resources for Archives Management</p>
+            <div class="header-meta">
+                <div class="meta-item">
+                    <div class="meta-icon">📚</div>
+                    <span>Course Materials</span>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon">📝</div>
+                    <span>Past Papers with Answers</span>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon">🎓</div>
+                    <span>Study Resources</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Course Materials Section -->
+            <section class="section">
+                <h2 class="section-title">Course Materials</h2>
+                <div class="cards-grid">
+                    <div class="card card-featured">
+                        <div class="card-header">
+                            <div class="card-icon">📖</div>
+                            <div class="card-badge">Complete Notes</div>
+                        </div>
+                        <h3 class="card-title">IMD313 Archives Management - Complete Course Notes</h3>
+                        <p class="card-description">Comprehensive study materials covering all chapters and topics in Archives Management. Includes detailed explanations, key concepts, and essential information for exam preparation.</p>
+                        <a href="IMD313-ARCHIVES-MANAGEMENT.html" class="card-link">Open Course Notes</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Past Exam Papers Section -->
+            <section class="section">
+                <h2 class="section-title">Past Exam Papers</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📄</div>
+                            <div class="card-badge">July 2023</div>
+                        </div>
+                        <h3 class="card-title">July 2023 Exam</h3>
+                        <p class="card-description">Past exam paper with detailed answers and explanations. Review actual exam questions and model answers to understand the format and requirements.</p>
+                        <a href="IMD313_JULY_2023_Exam_with_Answers.html" class="card-link">View Exam Paper</a>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📄</div>
+                            <div class="card-badge">Feb 2025</div>
+                        </div>
+                        <h3 class="card-title">February 2025 Exam</h3>
+                        <p class="card-description">Recent exam paper with comprehensive answers. Study the latest exam format and question patterns to prepare effectively for your assessments.</p>
+                        <a href="IMD313_FEB_2025_Exam_with_Answers.html" class="card-link">View Exam Paper</a>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📄</div>
+                            <div class="card-badge">July 2025</div>
+                        </div>
+                        <h3 class="card-title">July 2025 Exam</h3>
+                        <p class="card-description">Most recent exam paper with complete solutions. Practice with the newest available questions to maximize your exam preparation.</p>
+                        <a href="IMD313_JULY_2025_Exam_with_Answers.html" class="card-link">View Exam Paper</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="section">
+                <div class="info-box">
+                    <h3>About This Repository</h3>
+                    <p>This repository contains publicly available study materials for IMD313 Archives Management course from Universiti Teknologi MARA (UiTM). All materials are sourced from the UiTM student portal and are intended to help students prepare for their exams.</p>
+                    
+                    <h3 style="margin-top: 30px;">What's Included</h3>
+                    <ul>
+                        <li>Complete course notes covering all chapters</li>
+                        <li>Past exam papers from multiple semesters</li>
+                        <li>Detailed answers and explanations</li>
+                        <li>Key concepts and important topics</li>
+                        <li>Study guides and preparation materials</li>
+                    </ul>
+
+                    <h3 style="margin-top: 30px;">How to Use</h3>
+                    <p>Click on any card above to access the materials. All documents are formatted as HTML files that can be viewed directly in your browser. We recommend going through the course notes first, then practicing with the past exam papers.</p>
+
+                    <p style="margin-top: 20px;"><strong>Note:</strong> These materials are for educational purposes only. Always refer to your course instructor for the most current syllabus and exam requirements.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>IMD313 Archives Management Study Resources</p>
+            <p style="margin-top: 10px;">Materials sourced from UiTM Student Portal | For educational purposes only</p>
+            <p style="margin-top: 15px;">
+                <a href="https://github.com" target="_blank">View on GitHub</a> | 
+                <a href="https://www.uitm.edu.my" target="_blank">UiTM Official Website</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
